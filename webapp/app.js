@@ -579,7 +579,47 @@ function openDetail(kind, id) {
 }
 
 // ---------- отрисовка ----------
-const PAGES = { today: pageToday, notes: pageNotes, tasks: pageTasks, schedule: pageSchedule };
+const PLAN_TASKS = [
+  ['showreel', 'Закончить шоурил', 'Подготовить финальную версию и ссылку для откликов.'],
+  ['ai', 'Доделать AI-работы', 'Добавить в портфолио и кратко описать свой вклад.'],
+  ['airwalker', 'Завершить Airwalker', 'Доделать одну секвенцию в Unreal и проверить финал.'],
+];
+
+function pagePlans() {
+  const checks = S.data.settings.planChecks || {};
+  const tasks = PLAN_TASKS.map(([id, title, description]) =>
+    `<label class="plan-paper plan-task">
+      <input type="checkbox" data-act="plan-check" data-id="${id}" ${checks[id] ? 'checked' : ''}>
+      <span><strong>${title}</strong><small>${description}</small></span>
+    </label>`).join('');
+  return `<div class="plans">
+    <header class="plans-cover"><h1>Планы</h1><div class="sub">Карьера в CG</div></header>
+    <section aria-labelledby="plans-current-title">
+      <h2 id="plans-current-title">Текущий этап</h2>
+      <div class="plans-current">${tasks}</div>
+    </section>
+    <div class="plans-later">
+      <section class="plan-paper">
+        <h2>После текущего этапа</h2>
+        <ol><li><strong>Подготовить портфолио для откликов.</strong> Собрать шоурил и релевантные примеры. Для каждого описать задачу, результат и свой вклад в 3D и AI.</li>
+          <li><strong>Проверить HH, Telegram и FL.ru.</strong> Искать AI Artist, AI Video Artist, предметный CGI и продуктовую визуализацию. На HH проверить актуальность ролей ICVR, UREMONT и LD LATTE. В Telegram смотреть CG Freelance и CG Worker. На FL.ru подготовить профиль и карточку предметной услуги.</li>
+          <li><strong>Выбрать первые прямые контакты.</strong> Начать с товара и бренда в Саратове. Параллельно подобрать по одному релевантному автору на YouTube и Twitch.</li>
+          <li><strong>Подготовить персональные предложения.</strong> Для каждого адресата выбрать конкретный товар, кампанию, выпуск или эфир. Описать одну задачу, формат сдачи и приложить один близкий пример. После первых контактов записать ответы и запросы на бриф.</li>
+          <li><strong>Решить, куда расширяться.</strong> Добавлять адресатов в тех направлениях, где появились предметные разговоры и запросы на пилот. Инди и мобильные студии пока второстепенны.</li></ol>
+      </section>
+      <section class="plan-paper">
+        <h2>Примеры предложений</h2>
+        <details><summary>M9 Roasters</summary><p>Пилот для «Сорта недели»: короткий CGI-ролик и кадры для анонса, которые можно адаптировать под следующий лот.</p></details>
+        <details><summary>Cult Coffee</summary><p>Серия изображений одной упаковки в разных окружениях для оптовой презентации.</p></details>
+        <details><summary>«Симфония Красоты»</summary><p>Предметный кадр и анимация для запуска одной косметической линейки.</p></details>
+        <details><summary>«Энтузиазм»</summary><p>Предложить продюсеру взять предметную CG-сцену на субподряде.</p></details>
+        <details><summary>YouTube · LEKAROK</summary><p>Предложить постановочную 3D-сцену для конкретного эпизода будущего выпуска.</p></details>
+        <details><summary>Twitch · melharucos</summary><p>Обсудить 3D-луп для OBS под конкретный тематический эфир.</p></details>
+      </section>
+    </div>
+  </div>`;
+}
+const PAGES = { today: pageToday, notes: pageNotes, tasks: pageTasks, plans: pagePlans, schedule: pageSchedule };
 const AFTER = { notes: afterNotes, tasks: afterTasks, schedule: afterSchedule };
 
 // календарь: высота под окно, режим "вся неделя" подгоняет масштаб без прокрутки
@@ -778,6 +818,11 @@ function setStatus(t, status) {
 }
 
 const CHANGE = {
+  'plan-check'(el) {
+    S.data.settings.planChecks ||= {};
+    S.data.settings.planChecks[el.dataset.id] = el.checked;
+    return true;
+  },
   'note-filter'(el) {
     S.noteFilter = el.value;
     render();
