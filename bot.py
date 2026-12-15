@@ -2168,6 +2168,12 @@ def api_brain_put():
     if not READY["ok"]:
         return {"error": "starting"}, 503
     body = request.get_json(force=True, silent=True) or {}
+    if isinstance(body.get("b64"), str):
+        import base64, gzip
+        try:
+            body = json.loads(gzip.decompress(base64.b64decode(body["b64"])).decode("utf-8"))
+        except Exception:
+            return {"error": "bad data"}, 400
     files = body.get("files")
     if not isinstance(files, dict) or not isinstance(body.get("profile"), str):
         return {"error": "bad data"}, 400
