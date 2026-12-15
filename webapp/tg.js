@@ -88,7 +88,7 @@
     if (!w) return;
     w.ready();
     w.expand();
-    try { w.setHeaderColor('#1a1d1a'); w.setBackgroundColor('#111311'); } catch (e) { /* старый Telegram */ }
+    try { w.setHeaderColor('#0a120f'); w.setBackgroundColor('#070b0a'); } catch (e) { /* старый Telegram */ }
   }
   if (tg) setupTg();
   else { const s = document.getElementById('tgjs'); if (s) s.addEventListener('load', setupTg); }

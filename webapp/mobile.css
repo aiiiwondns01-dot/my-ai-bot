@@ -4,9 +4,10 @@ body {
   font-size: 15px; -webkit-tap-highlight-color: transparent;
 }
 
-/* боковая панель становится верхней полосой с вкладками */
+/* боковая панель становится верхней стеклянной полосой с вкладками */
 .side {
   position: sticky; top: 0; z-index: 20; width: auto; border-right: 0; border-bottom: 1px solid var(--line);
+  background: rgba(10, 16, 14, 0.72); backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%);
   padding: 10px 12px 8px; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 12px;
 }
 .brand { font-size: 13px; }
